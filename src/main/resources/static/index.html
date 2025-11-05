@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Integration Examples</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .feature-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .endpoint-list {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .endpoint {
+            background-color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+        .endpoint .method {
+            font-weight: bold;
+            color: #e74c3c;
+            display: inline-block;
+            width: 60px;
+        }
+        .endpoint .path {
+            color: #2980b9;
+            margin-left: 10px;
+        }
+        .endpoint .description {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .quick-link {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .quick-link:hover {
+            background-color: #2980b9;
+        }
+        .sample-data {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-line;
+            margin-top: 10px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #27ae60;
+            margin-right: 10px;
+        }
+        .info-box {
+            background-color: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Spring Integration Examples</h1>
+        
+        <div class="info-box">
+            <span class="status-indicator"></span>
+            <strong>Application Status:</strong> Running on port 8080
+        </div>
+
+        <div class="quick-links">
+            <a href="/api/integration/sample/order" class="quick-link" target="_blank">Generate Sample Order</a>
+            <a href="/api/integration/status" class="quick-link" target="_blank">Check Status</a>
+            <a href="/api/integration/orders" class="quick-link" target="_blank">View All Orders</a>
+            <a href="/h2-console" class="quick-link" target="_blank">H2 Database Console</a>
+            <a href="/actuator/health" class="quick-link" target="_blank">Health Check</a>
+        </div>
+
+        <h2>🚀 Features Demonstrated</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>📨 Message Channels</h3>
+                <p>DirectChannel, QueueChannel, PublishSubscribeChannel, PriorityChannel, ExecutorChannel</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔧 Message Endpoints</h3>
+                <p>Service Activator, Router, Filter, Transformer, Splitter, Aggregator</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚪 Messaging Gateways</h3>
+                <p>Simple Gateway, Request-Reply, Async Processing, Header Enrichment</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔌 Channel Adapters</h3>
+                <p>File, HTTP, JMS, Database, Mail Integration</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌊 Integration Flows</h3>
+                <p>DSL-based flows, Conditional Routing, Scatter-Gather, Error Handling</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏗️ Enterprise Patterns</h3>
+                <p>Content-Based Router, Publish-Subscribe, Dead Letter Channel, Claim Check</p>
+            </div>
+        </div>
+
+        <h2>🛠️ API Endpoints</h2>
+        
+        <div class="endpoint-list">
+            <h3>Order Processing</h3>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/order/process</span>
+                <div class="description">Basic order processing through integration flow</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/order/validate</span>
+                <div class="description">Order validation with detailed error messages</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/order/process-async</span>
+                <div class="description">Asynchronous order processing using Future</div>
+            </div>
+        </div>
+
+        <div class="endpoint-list">
+            <h3>Flow Testing</h3>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/flow/simple</span>
+                <div class="description">Test simple linear integration flow</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/flow/conditional</span>
+                <div class="description">Test conditional routing flow</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/batch/process</span>
+                <div class="description">Batch processing of multiple orders</div>
+            </div>
+        </div>
+
+        <div class="endpoint-list">
+            <h3>Utilities</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="path">/api/integration/sample/order</span>
+                <div class="description">Generate a sample order for testing</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/integration/test/load</span>
+                <div class="description">Load testing with configurable order count and flow type</div>
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="path">/api/integration/status</span>
+                <div class="description">Check application and integration status</div>
+            </div>
+        </div>
+
+        <h2>📋 Sample Order JSON</h2>
+        <div class="sample-data">{
+  "id": "ORD-001",
+  "customerId": "CUST-001",
+  "productName": "Laptop",
+  "quantity": 2,
+  "price": 999.99,
+  "priority": "HIGH"
+}</div>
+
+        <h2>🧪 Testing Guide</h2>
+        <div class="warning-box">
+            <strong>Quick Test:</strong> Use curl or Postman to test the endpoints. Start with the sample order generation endpoint to get test data.
+        </div>
+
+        <h3>Using curl:</h3>
+        <div class="sample-data"># Generate sample order
+curl http://localhost:8080/api/integration/sample/order
+
+# Process an order
+curl -X POST http://localhost:8080/api/integration/order/process \
+  -H "Content-Type: application/json" \
+  -d '{"id":"ORD-001","customerId":"CUST-001","productName":"Laptop","quantity":2,"price":999.99,"priority":"HIGH"}'
+
+# Load test
+curl -X POST "http://localhost:8080/api/integration/test/load?orderCount=50&flow=simple"</div>
+
+        <h2>📊 Monitoring</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Database Console</h3>
+                <p>Access H2 console at <a href="/h2-console" target="_blank">/h2-console</a></p>
+                <p><strong>JDBC URL:</strong> jdbc:h2:mem:testdb</p>
+                <p><strong>Username:</strong> sa (no password)</p>
+            </div>
+            <div class="feature-card">
+                <h3>Application Health</h3>
+                <p>Monitor application health at <a href="/actuator/health" target="_blank">/actuator/health</a></p>
+                <p>View metrics at <a href="/actuator/metrics" target="_blank">/actuator/metrics</a></p>
+            </div>
+        </div>
+
+        <h2>📁 File Processing</h2>
+        <div class="info-box">
+            The application monitors these directories for file-based integration:
+            <ul>
+                <li><strong>./input</strong> - Drop files here for processing</li>
+                <li><strong>./output</strong> - Processed files appear here</li>
+                <li><strong>./errors</strong> - Error files are moved here</li>
+                <li><strong>./archive</strong> - Successfully processed files</li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 40px; text-align: center; color: #7f8c8d; border-top: 1px solid #ecf0f1; padding-top: 20px;">
+            <p>Spring Integration Examples - Educational Project</p>
+            <p>Demonstrates comprehensive integration patterns and best practices</p>
+        </footer>
+    </div>
+</body>
+</html> 

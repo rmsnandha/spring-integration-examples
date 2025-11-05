@@ -1,0 +1,10 @@
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\SpringIntegrationExamplesApplication.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\controllers\IntegrationTestController.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\gateways\MessagingGateways.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\flows\IntegrationFlowExamples.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\services\OrderService.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\channels\ChannelConfiguration.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\endpoints\MessageEndpointsConfiguration.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\model\Order.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\adapters\ChannelAdapterExamples.java
+C:\@git-futrix\spring-integration-examples\src\main\java\com\example\integration\config\IntegrationConfig.java

@@ -1,0 +1,17 @@
+com\example\integration\model\Order.class
+com\example\integration\channels\ChannelConfiguration.class
+com\example\integration\endpoints\MessageEndpointsConfiguration$OrderSplitter.class
+com\example\integration\flows\IntegrationFlowExamples.class
+com\example\integration\services\OrderService.class
+com\example\integration\SpringIntegrationExamplesApplication.class
+com\example\integration\config\IntegrationConfig$IntegrationMonitor.class
+com\example\integration\config\IntegrationConfig$1.class
+com\example\integration\gateways\OrderAnalyticsGateway.class
+com\example\integration\config\IntegrationConfig.class
+com\example\integration\controllers\IntegrationTestController.class
+com\example\integration\model\Order$OrderStatus.class
+com\example\integration\gateways\ExternalSystemGateway.class
+com\example\integration\endpoints\MessageEndpointsConfiguration$OrderProcessor.class
+com\example\integration\gateways\MessagingGateways.class
+com\example\integration\endpoints\MessageEndpointsConfiguration.class
+com\example\integration\adapters\ChannelAdapterExamples.class
